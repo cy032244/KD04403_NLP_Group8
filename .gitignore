@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Trained models are too large for GitHub (stored in Google Drive)
+models/
+*.safetensors
+*.bin
+*.pt
