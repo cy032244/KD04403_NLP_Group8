@@ -1,11 +1,9 @@
-# KD04403_NLP_Group8
-
 # Sentiment Analysis of Malaysian Social Media Comments Using a Transformer and a Large Language Model
 
 KD04403 Natural Language Processing · Group Project · Semester 1 2026/2027
 Faculty of Computing and Informatics, Universiti Malaysia Sabah
 
-## What this project is about
+## Introduction to our project
 
 When public security events happen in Malaysia (protests, floods, riots, illegal immigration issues),
 people react quickly on TikTok and X. Knowing whether the public feels **positive, negative or neutral**
@@ -32,10 +30,12 @@ instead, each **before and after fine-tuning**:
 ## Dataset
 
 *Annotated Dataset for Bilingual Code-Mixed English-Malay Sentiment Analysis and Sarcasm Detection in
-Public Security Domain* (Universiti Malaysia Sabah).
-- 10,000 TikTok and X comments, about 9,838 usable after cleaning
+Public Security Domain* (Md Suhaimin, Ahmad Hijazi & Moung, 2024), Universiti Malaysia Sabah.
+
+- 10,000 TikTok and X comments on public security events (protests, illegal immigration, riots,
+  floods, haze), about 9,838 usable after cleaning
 - Labels: positive / neutral / negative (3 expert annotators, majority vote), plus language
-  (Malay, English, code-mixed) and sarcasm
+  (Malay, English, code-mixed) and sarcasm (sarcastic / not sarcastic)
 - Source: https://doi.org/10.5281/zenodo.11642494 (CC BY 4.0)
 
 The cleaned files in `data/` have usernames removed. They are split **70% train / 10% validation /
@@ -54,8 +54,6 @@ Models were tuned on the validation set only. The test set was used **once**, by
 to score all four configurations with the same evaluation notebook.
 
 ## Results
-
-[Short summary of findings, added after evaluation.]
 
 | Config | Accuracy | Macro-F1 | Training time | Speed (comments/s) |
 |---|---|---|---|---|
@@ -82,7 +80,9 @@ Full tables are in `results/`; figures are in `figures/`.
 ## How to run
 
 Everything runs in **Google Colab** with a free **T4 GPU** (Runtime → Change runtime type → T4 GPU).
-Install the libraries with `!pip install -r requirements.txt`, then run the notebooks in order:
+In the first cell of each notebook, get the repository and install the libraries:
+`!git clone https://github.com/cy032244/KD04403_NLP_Group8`, then `%cd KD04403_NLP_Group8`,
+then `!pip install -r requirements.txt`. Run the notebooks in order:
 
 | Step | Notebook | GPU needed | Open |
 |---|---|---|---|
@@ -92,16 +92,16 @@ Install the libraries with `!pip install -r requirements.txt`, then run the note
 | 4 | `notebooks/04_evaluate.ipynb` | Yes | [Open in Colab](link) |
 | 5 | `app/app.py` (demo) | Yes | see the top of `app.py` |
 
-Trained models are too large for GitHub and are stored here: [Google Drive link]
+Trained models are too large for GitHub, so they're stored on Google Drive.
 
 ## Team
 
 | Member | Role |
 |---|---|
-| [Name, matric no.] | M1: Data engineer |
-| [Name, matric no.] | M2: Encoder model developer (XLM-RoBERTa) |
-| [Name, matric no.] | M3: LLM developer (Qwen + LoRA) and demo builder |
-| [Ong Chia Yin (BI23110241)] | M4: Pipeline and evaluation engineer |
+|  | M1: Data engineer |
+|  | M2: Encoder model developer (XLM-RoBERTa) |
+|  | M3: LLM developer (Qwen + LoRA) and demo builder |
+| Ong Chia Yin (BI23110241) | M4: Pipeline and evaluation engineer |
 
 ## References
 
@@ -109,8 +109,9 @@ Trained models are too large for GitHub and are stored here: [Google Drive link]
 - Md Suhaimin, M. S., Ahmad Hijazi, M. H., & Moung, E. G. (2024). Annotated dataset for sentiment
   analysis and sarcasm detection: Bilingual code-mixed English-Malay social media data in the public
   security domain. *Data in Brief*, 55, 110663. https://doi.org/10.1016/j.dib.2024.110663
-- Baseline: Md Suhaimin, M. S., et al. (2026). Multitask deep learning for sentiment analysis with sarcasm
-  detection in bilingual code-mixed social media content. *Bulletin of Electrical Engineering and
-  Informatics*, 15(2). https://doi.org/10.11591/eei.v15i2.10935
+- Baseline: Md Suhaimin, M. S., Wibowo, A., Moung, E. G., Anthony, P., & Ahmad Hijazi, M. H. (2026).
+  Multitask deep learning for sentiment analysis with sarcasm detection in bilingual code-mixed
+  social media content. *Bulletin of Electrical Engineering and Informatics*, 15(2), 1379–1390.
+  https://doi.org/10.11591/eei.v15i2.10935
 - XLM-RoBERTa base: https://huggingface.co/FacebookAI/xlm-roberta-base
 - Qwen2.5-1.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
