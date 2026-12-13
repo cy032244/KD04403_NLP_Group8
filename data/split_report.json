@@ -1,0 +1,82 @@
+{
+  "seed": 42,
+  "target_ratios_by_rows": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "grouping_unit": "post_id derived from exact source post/keyword values",
+  "post_groups_total": 493,
+  "post_groups_crossing_splits": 0,
+  "columns": [
+    "text",
+    "label",
+    "lang_id",
+    "sarcasm",
+    "post_id"
+  ],
+  "splits": {
+    "train": {
+      "rows": 6878,
+      "row_ratio": 0.700122,
+      "post_groups": 245,
+      "sentiment_counts": {
+        "neutral": 1794,
+        "positive": 2151,
+        "negative": 2933
+      },
+      "sarcasm_counts": {
+        "notsarc": 5206,
+        "sarc": 1672
+      },
+      "language_counts": {
+        "my": 4476,
+        "cm": 1664,
+        "en": 738
+      },
+      "file": "03_Data_Splitting\\train.csv"
+    },
+    "val": {
+      "rows": 981,
+      "row_ratio": 0.099857,
+      "post_groups": 102,
+      "sentiment_counts": {
+        "positive": 306,
+        "negative": 419,
+        "neutral": 256
+      },
+      "sarcasm_counts": {
+        "notsarc": 775,
+        "sarc": 206
+      },
+      "language_counts": {
+        "my": 707,
+        "en": 95,
+        "cm": 179
+      },
+      "file": "03_Data_Splitting\\val.csv"
+    },
+    "test": {
+      "rows": 1965,
+      "row_ratio": 0.20002,
+      "post_groups": 146,
+      "sentiment_counts": {
+        "positive": 615,
+        "negative": 838,
+        "neutral": 512
+      },
+      "sarcasm_counts": {
+        "sarc": 440,
+        "notsarc": 1525
+      },
+      "language_counts": {
+        "cm": 437,
+        "my": 1368,
+        "en": 160
+      },
+      "file": "03_Data_Splitting\\M4_only\\test.csv"
+    }
+  },
+  "total_rows": 9824,
+  "test_access_note": "test.csv is stored under M4_only and is for M4 only; M2 and M3 receive train.csv and val.csv."
+}

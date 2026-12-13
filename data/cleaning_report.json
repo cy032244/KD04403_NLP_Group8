@@ -1,0 +1,30 @@
+{
+  "source_rows": 10000,
+  "rows_removed_no_majority_sentiment": 162,
+  "rows_removed_empty_after_text_cleaning": 1,
+  "duplicate_rows_removed": 6,
+  "duplicate_groups_with_label_conflicts": 3,
+  "rows_removed_for_conflicting_duplicate_labels": 7,
+  "cleaned_rows": 9824,
+  "post_groups": 493,
+  "text_cleanup_counts": {
+    "url_tokens": 1169,
+    "mention_tokens": 1255,
+    "question_mark_artifact_runs": 2609
+  },
+  "output_columns": [
+    "text",
+    "label",
+    "lang_id",
+    "sarcasm",
+    "post_id"
+  ],
+  "deduplication_rule": "Deduplicate globally by casefolded cleaned text, including across posts. For label-consistent duplicate groups, keep the first source occurrence. Drop the whole group when duplicates disagree on sentiment or sarcasm.",
+  "post_id_rule": "SHA-256 prefix of the exact source post/keyword value; raw post/keyword content is not exported.",
+  "cleaning_rules": [
+    "Drop rows without a recognized majority sentiment.",
+    "Remove URLs, @mentions and consecutive question-mark artifacts (two or more question marks).",
+    "Collapse whitespace; preserve case, hashtags, single question marks, emoji, and Malay/code-mixed wording.",
+    "Export only text, label, lang_id, sarcasm, and opaque post_id."
+  ]
+}
