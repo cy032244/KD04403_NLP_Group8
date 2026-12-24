@@ -1,8 +1,10 @@
-transformers
-peft
-accelerate
+transformers>=4.44,<5
+peft>=0.13,<1.0
+accelerate>=0.34
 torch
-scikit-learn
+scikit-learn>=1.5
+scipy
 pandas
 matplotlib
-streamlit
+joblib
+gradio
