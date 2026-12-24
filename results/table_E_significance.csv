@@ -1,0 +1,5 @@
+comparison,purpose,only_first_right,only_second_right,p_value,significant_at_0.05
+C2 vs C4,RQ1: best XLM-R vs best Qwen,173,212,0.05264575249477362,False
+C1 vs C2,RQ2: XLM-R before vs after,149,251,3.8466843619213016e-07,True
+C3 vs C4,RQ2: Qwen before vs after,196,612,1.4612092359435547e-50,True
+C2 vs C2B,Class weights,115,79,0.011780425578763808,True
