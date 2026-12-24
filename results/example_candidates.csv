@@ -1,0 +1,16 @@
+﻿case,text,label,lang_id,sarcasm,C1,C2,C3,C4,C3_raw
+Fine-tuning helps both models,tergantung,neutral,my,notsarc,positive,neutral,negative,neutral,Negatif
+Fine-tuning helps both models,yaallah kenapa selalu kena banjir ni,neutral,my,notsarc,negative,neutral,negative,neutral,Negatif
+Fine-tuning helps both models,(diam² standby juga sedang kuat-kan semangat diri akan perihal bahawasa-nya _mungkin_ kan beraya dalam #Lockdown semula-lah sekalik lagi..),positive,cm,sarc,negative,positive,negative,positive,Negatif
+Fine-tuning helps both models,hahahahah... dunia.. dunia...,positive,my,sarc,neutral,positive,negative,positive,Negative
+Fine-tuning helps both models,"Ank sy pn mcm tu tp dia kne jgkitan paru2, dmm on off... Semgu dok bkmpung d hsptl mawar.. 2 org skl gus warded, y bby lak kne jgkitan usus..",neutral,cm,notsarc,negative,neutral,negative,neutral,Negatif
+Fine-tuning breaks both models,minta bantuan luar utk naik Kes kot,negative,my,sarc,negative,positive,negative,positive,Negatif
+Fine-tuning breaks both models,"Kejadian hari ni 13/06/2022, sini memang macam ni x pernah selesai",negative,my,notsarc,negative,neutral,negative,neutral,Negatif
+Fine-tuning breaks both models,"contoh nk beli skru,dulu skru,1 dollar bersamaan rm3.50 tp sekarang,skru tu Masih 1 dollar tetapi Rm4. sebb dollar kukuh.",negative,my,notsarc,negative,neutral,negative,neutral,Negatif
+Fine-tuning breaks both models,"Baru Januari. Mcm mcm benda jadi. Kapal terbang terhempas, virus, Kobe, Gempa bumi kat Turkey.",negative,my,notsarc,negative,neutral,negative,neutral,Negatif
+Fine-tuning breaks both models,-61a Relax. Malaysia xde gempa bumi.,neutral,my,notsarc,neutral,positive,neutral,positive,Neutral
+"Laughter, C2 and C4 both wrong",banjir kilat ? mana kilatnya ? daritadi sy perhatiin g ada kilat. wkwkwkwkwk,negative,my,sarc,neutral,neutral,negative,neutral,Negatif
+"Laughter, C2 and C4 both wrong",hat ni kompom doctor buat promote nnti hahahhaa,neutral,cm,notsarc,negative,negative,negative,negative,Negative
+"Laughter, C2 and C4 both wrong",Hahahahaha tertinggal bas ke tu ni aku ada tiket dua,positive,my,sarc,neutral,neutral,negative,neutral,Negative
+"Laughter, C2 and C4 both wrong",Wow 5jam 11 order hahaha slow,positive,cm,sarc,neutral,negative,negative,neutral,Negative
+"Laughter, C2 and C4 both wrong",Waaa alien invasion pulak. Gila ahh 2020 ni 😂,neutral,cm,notsarc,negative,negative,negative,negative,Negatif
