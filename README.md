@@ -16,7 +16,7 @@ Two things make this hard to automate:
 Earlier work on the same dataset used Bi-LSTM and GRU models. We test two modern pretrained models
 instead, each **before and after fine-tuning**:
 - **XLM-RoBERTa**: a multilingual transformer encoder
-- **Malaysian-Qwen2.5-1.5B-Instruct (mesolitica)**: a large language model, fine-tuned with LoRA
+- **Malaysian-Qwen2.5-1.5B-Instruct**: a large language model by mesolitica, fine-tuned with LoRA
 
 ## Research questions
 
@@ -33,7 +33,7 @@ instead, each **before and after fine-tuning**:
 Public Security Domain* (Md Suhaimin, Ahmad Hijazi & Moung, 2024), Universiti Malaysia Sabah.
 
 - 10,000 TikTok and X comments on public security events (protests, illegal immigration, riots,
-  floods, haze), about 9,824 usable after cleaning
+  floods, haze),  9,824 usable after cleaning
 - Labels: positive / neutral / negative (3 expert annotators, majority vote), plus language
   (Malay, English, code-mixed) and sarcasm (sarcastic / not sarcastic)
 - Source: https://doi.org/10.5281/zenodo.11642494 (CC BY 4.0)
@@ -48,8 +48,8 @@ The cleaned files in `data/` have usernames removed. They are split **70% train 
 | C1 | XLM-RoBERTa base | Frozen, plus a simple classifier (before fine-tuning) |
 | C2 | XLM-RoBERTa base | Fully fine-tuned, without class weights (after fine-tuning) |
 | C2B | XLM-RoBERTa base | Fully fine-tuned, with class weights (after fine-tuning) |
-| C3 | Qwen2.5-1.5B-Instruct | Zero-shot prompting (before fine-tuning) |
-| C4 | Qwen2.5-1.5B-Instruct | LoRA fine-tuning (after fine-tuning) |
+| C3 | Malaysian-Qwen2.5-1.5B-Instruct | Zero-shot prompting (before fine-tuning) |
+| C4 | Malaysian-Qwen2.5-1.5B-Instruct | LoRA fine-tuning (after fine-tuning) |
 
 Models were tuned on the validation set only. The test set was used **once**, by one team member,
 to score all five configurations with the same evaluation notebook.
@@ -58,11 +58,12 @@ to score all five configurations with the same evaluation notebook.
 
 | Config | Accuracy (%) | Macro-F1 (%) | Training time per run (min) | Speed (comments/s) |
 |---|---|---|---|---|
-| C1 | 64.89 | 63.53 | 1.91 | 1,086 |
-| C2 | 70.08 | 69.35 | 3.90 | 1,049 |
-| C2B | 68.24 | 67.82 | 3.89 | 910 |
-| C3 | 50.89 | 41.05 | – | 32 |
-| C4 | 72.06 | 71.12 | 22.02 | 32 |
+| C1 | 64.89 | 63.53 | 1.91 | 1,086.47 |
+| C2 | 70.08 | 69.35 | 3.90 | 1,049.30 |
+| C2B | 68.24 | 67.82 | 3.89 | 910.02 |
+| C3 | 50.89 | 41.05 | – | 31.65 |
+| C4 | 72.06 | 71.12 | 22.02 | 31.82 |
+
 Full tables are in `results/`; figures are in `figures/`.
 
 ## Repository structure
@@ -79,22 +80,26 @@ Full tables are in `results/`; figures are in `figures/`.
 | `app/` | `app.py`: Gradio demo that labels a typed comment, with a switch to compare all five models | M3 |
 | main folder | `data.py`, `m1_pipeline.py` (M1); `train_xlmr.py`, `predict_xlmr.py` (M2); `train_qwen.py`, `predict_qwen.py` (M3) | All |
 
+## Where the files are
+
+| Location | What is there | Why |
+|---|---|---|
+| **GitHub** (this repo) | Code, notebooks, `data/train.csv` and `data/val.csv`, result tables, figures | Small files that everyone can download |
+| **Shared Google Drive** folder `KD04403 NLP Group Project` (https://drive.google.com/drive/folders/1zH35wygu13Map6VAtm4AUAr-HhUqs-cf?usp=sharing) | `models/xlmr/`: C1, C2 and C2B models (about 1.1 GB each) with their training logs (M2)<br>`models/Qwen/`: the C4 LoRA adapter with its training logs (M3)<br>`For_M4/test.csv`: the test set, kept by M4 only<br>`For_M4/results/`: the full prediction file of each configuration | Too large for GitHub |
+
 ## How to run
 
 Everything runs in **Google Colab** with a free **T4 GPU** (Runtime → Change runtime type → T4 GPU).
-In the first cell of each notebook, get the repository and install the libraries:
-`!git clone https://github.com/cy032244/KD04403_NLP_Group8`, then `%cd KD04403_NLP_Group8`,
-then `!pip install -r requirements.txt`. Run the notebooks in order:
 
-| Step | Notebook | GPU needed |
-|---|---|---|
-| 1 | `notebooks/01_data.ipynb` | No |
-| 2 | `notebooks/02_train_xlmr.ipynb` | Yes |
-| 3 | `notebooks/03_train_qwen.ipynb` | Yes |
-| 4 | `notebooks/04_evaluate.ipynb` | Yes |
-| 5 | `app/app.py` (demo) | Yes | see the top of `app.py` |
+| Step | Notebook | GPU | Reads from | Saves to |
+|---|---|---|---|---|
+| 1 | `notebooks/01_data.ipynb` | No | Zenodo dataset | `data/` on GitHub |
+| 2 | `notebooks/02_train_xlmr.ipynb` | Yes | GitHub (`data/`) | Drive (`MyDrive/XLM_R`), then copied to `models/xlmr/` |
+| 3 | `notebooks/03_train_qwen.ipynb` | Yes | GitHub (`data/`) | Drive (`MyDrive/QWEN`), then copied to `models/Qwen/` |
+| 4 | `notebooks/04_evaluate.ipynb` | Yes | GitHub (code, `data/`) and Drive (models, test set) | Drive (`For_M4/results/`); the tables were then copied to `results/` on GitHub |
+| 5 | `app/app.py` (demo) | Yes | Drive (models) | – |
 
-Trained models are too large for GitHub, so they're stored on Google Drive.
+Each notebook mounts Google Drive and clones this repository in its first cells, so check the folder paths at the top of each notebook before running it. To install the same library versions, run `!pip install -r requirements.txt`.
 
 ## Team
 
@@ -111,9 +116,9 @@ Trained models are too large for GitHub, so they're stored on Google Drive.
 - Md Suhaimin, M. S., Ahmad Hijazi, M. H., & Moung, E. G. (2024). Annotated dataset for sentiment
   analysis and sarcasm detection: Bilingual code-mixed English-Malay social media data in the public
   security domain. *Data in Brief*, 55, 110663. https://doi.org/10.1016/j.dib.2024.110663
-- Baseline: Md Suhaimin, M. S., Wibowo, A., Moung, E. G., Anthony, P., & Ahmad Hijazi, M. H. (2026).
+- Previous Study: Md Suhaimin, M. S., Wibowo, A., Moung, E. G., Anthony, P., & Ahmad Hijazi, M. H. (2026).
   Multitask deep learning for sentiment analysis with sarcasm detection in bilingual code-mixed
   social media content. *Bulletin of Electrical Engineering and Informatics*, 15(2), 1379–1390.
   https://doi.org/10.11591/eei.v15i2.10935
 - XLM-RoBERTa base: https://huggingface.co/FacebookAI/xlm-roberta-base
-- Qwen2.5-1.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+- Malaysian-Qwen2.5-1.5B-Instruct: https://huggingface.co/mesolitica/Malaysian-Qwen2.5-1.5B-Instruct
