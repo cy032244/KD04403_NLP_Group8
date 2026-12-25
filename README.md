@@ -74,7 +74,7 @@ Full tables are in `results/`; figures are in `figures/`.
 | | `02_train_xlmr.ipynb`: train C1, C2 and C2B | M2 |
 | | `03_train_qwen.ipynb`: run C3, train C4 | M3 |
 | | `04_evaluate.ipynb`: test all five configurations once; make the tables and figures | M4 |
-| `data/` | `train.csv`, `val.csv` (columns: text, label, lang_id, sarcasm, post_id; label: negative, neutral or positive); `cleaned_dataset.csv`; `cleaning_report.json`, `split_report.json`, `test.csv` | M1 |
+| `data/` | `train.csv`, `val.csv`，`test.csv` (columns: text, label, lang_id, sarcasm, post_id; label: negative, neutral or positive); `cleaned_dataset.csv`; `cleaning_report.json`, `split_report.json` | M1 |
 | `results/` | `table_A_overall.csv` (scores), `table_B_compute.csv` (cost), `table_C_groups.csv` (by language and sarcasm), `table_D_outputs.csv` (Qwen's raw answers), `table_E_significance.csv` (McNemar's test), `example_candidates.csv` (example comments for Table 6.4) | M4 |
 | `figures/` | `confusion_all.png` (M4), `loss_qwen.png` (M3) | All |
 | `app/` | `app.py`: Gradio demo that labels a typed comment, with a switch to compare all five models | M3 |
@@ -84,8 +84,8 @@ Full tables are in `results/`; figures are in `figures/`.
 
 | Location | What is there | Why |
 |---|---|---|
-| **GitHub** (this repo) | Code, notebooks, `data/train.csv` and `data/val.csv`, result tables, figures | Small files that everyone can download |
-| **Shared Google Drive** folder `KD04403 NLP Group Project` (https://drive.google.com/drive/folders/1zH35wygu13Map6VAtm4AUAr-HhUqs-cf?usp=sharing) | `models/xlmr/`: C1, C2 and C2B models (about 1.1 GB each) with their training logs (M2)<br>`models/Qwen/`: the C4 LoRA adapter with its training logs (M3)<br>`For_M4/test.csv`: the test set, kept by M4 only<br>`For_M4/results/`: the full prediction file of each configuration | Too large for GitHub |
+| **GitHub** (this repo) | Code, notebooks, `data/train.csv`, `data/val.csv` and `data/test.csv`, result tables, figures | Small files that everyone can download |
+| **Shared Google Drive** folder [`KD04403 NLP Group Project`](https://drive.google.com/drive/folders/1zH35wygu13Map6VAtm4AUAr-HhUqs-cf?usp=sharing) | `models/xlmr/`: the C1 classifier (about 21 MB) and the C2 and C2B models (about 1.1 GB each), with their training logs (M2)<br>`models/Qwen/`: the C4 LoRA adapter (about 17 MB) with its training logs (M3)<br>`For_M4/test.csv`: the test set, kept by M4 only until testing was finished. A copy is now in `data/`<br>`For_M4/results/`: the full prediction file of each configuration | The C2 and C2B models are too large for GitHub. The other files are kept here because the evaluation notebook reads them from Drive |
 
 ## How to run
 
