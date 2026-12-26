@@ -74,7 +74,7 @@ Full tables are in `results/`; figures are in `figures/`.
 | | `02_train_xlmr.ipynb`: train C1, C2 and C2B | M2 |
 | | `03_train_qwen.ipynb`: run C3, train C4 | M3 |
 | | `04_evaluate.ipynb`: test all five configurations once; make the tables and figures | M4 |
-| `data/` | `train.csv`, `val.csv`，`test.csv` (columns: text, label, lang_id, sarcasm, post_id; label: negative, neutral or positive); `cleaned_dataset.csv`; `cleaning_report.json`, `split_report.json` | M1 |
+| `data/` | `train.csv`, `val.csv`, `test.csv` (columns: text, label, lang_id, sarcasm, post_id; label: negative, neutral or positive); `cleaned_dataset.csv`; `cleaning_report.json`, `split_report.json` | M1 |
 | `results/` | `table_A_overall.csv` (scores), `table_B_compute.csv` (cost), `table_C_groups.csv` (by language and sarcasm), `table_D_outputs.csv` (Qwen's raw answers), `table_E_significance.csv` (McNemar's test), `example_candidates.csv` (example comments for Table 6.4) | M4 |
 | `figures/` | `confusion_all.png` (M4), `loss_qwen.png` (M3) | All |
 | `app/` | `app.py`: Gradio demo that labels a typed comment, with a switch to compare all five models | M3 |
