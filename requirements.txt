@@ -7,4 +7,4 @@ scipy
 pandas
 matplotlib
 joblib
-gradio
+gradio>=5,<6
