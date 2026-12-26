@@ -340,7 +340,7 @@ def create_demo(models, main, preferred=None):
         compare_title = gr.HTML('<div class="step">All models</div>', visible=False)
         comparison = gr.HTML(visible=False)
         gr.HTML(
-            f'<div class="note">{main_note}Confidence shows how sure the model is, not whether the answer is correct.</div>'
+            f'<div class="note">{main_note}The percentages show how sure the model is, but it can still be wrong.</div>'
         )
 
         outputs = [result, compare_title, comparison]
