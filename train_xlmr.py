@@ -260,7 +260,8 @@ summary = [{"configuration": "C1", **get_metrics(y_val, c1_preds)}]
 
 for config, model_dir in MODEL_DIRS.items():
     best = json.loads((model_dir / "best.json").read_text())
-    assert best["batch_size"] == BATCH_SIZE, f"{config}: unexpected batch size"    model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(DEVICE)
+    assert best["batch_size"] == BATCH_SIZE, f"{config}: unexpected batch size"    
+    model = AutoModelForSequenceClassification.from_pretrained(model_dir).to(DEVICE)
     predictions[config] = predict_ids(model)
     summary.append({"configuration": config, **get_metrics(y_val, predictions[config]),
                     "learning_rate": best["learning_rate"], "batch_size": best["batch_size"],
