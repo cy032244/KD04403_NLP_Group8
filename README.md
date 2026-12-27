@@ -99,7 +99,17 @@ Everything runs in **Google Colab** with a free **T4 GPU** (Runtime → Change r
 | 4 | `notebooks/04_evaluate.ipynb` | Yes | GitHub (code, `data/`) and Drive (models, test set) | Drive (`For_M4/results/`); the tables were then copied to `results/` on GitHub |
 | 5 | `app/run_demo.ipynb` (demo) | Yes | GitHub (`predict_qwen.py`) and Drive (models) | – |
 
-Before steps 4 and 5, open the shared Google Drive folder above and add it to My Drive as a shortcut. Notebooks 02 to 04 and the demo mount Google Drive, so check the folder paths at the top before running them. To install the same library versions, run `!pip install -r requirements.txt`.
+**To try the demo only, run step 5.** The trained models are already in the shared Google Drive folder, so steps 1 to 4 are not needed.
+
+**How to run each notebook:**
+
+1. In Google Colab, choose **File → Open notebook → GitHub**, paste the link to this repository and select the notebook.
+2. For steps 2 to 5, choose **Runtime → Change runtime type → T4 GPU**.
+3. For steps 4 and 5, open the shared Google Drive folder above and add it to My Drive as a shortcut.
+4. For step 4, change `RESULTS_DIR` in the settings cell to a folder in your own Google Drive, because the results are saved there.
+5. Choose **Runtime → Run all** and allow access to Google Drive when asked. Each notebook installs the libraries it needs.
+
+To install the same library versions, run `!pip install -r requirements.txt`.
 
 ## Team
 
