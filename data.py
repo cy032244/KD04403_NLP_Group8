@@ -333,7 +333,7 @@ def eda(root: Path, rows=None, cleaning_report=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['inspect','clean','split','eda','all'], nargs='?', default='all')
-    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument('--seed', type=int, default=42)
     args=parser.parse_args()
     root=args.root.resolve()
