@@ -30,7 +30,7 @@ instead, each **before and after fine-tuning**:
 ## Dataset
 
 *Annotated Dataset for Bilingual Code-Mixed English-Malay Sentiment Analysis and Sarcasm Detection in
-Public Security Domain* (Md Suhaimin, Ahmad Hijazi & Moung, 2024), Universiti Malaysia Sabah.
+Public Security Domain* (Md Suhaimin & Ahmad Hijazi, 2024), Universiti Malaysia Sabah.
 
 - 10,000 TikTok and X comments on public security events (protests, illegal immigration, riots,
   floods, haze),  9,824 usable after cleaning
@@ -77,8 +77,8 @@ Full tables are in `results/`; figures are in `figures/`.
 | `data/` | `train.csv`, `val.csv`, `test.csv` (columns: text, label, lang_id, sarcasm, post_id; label: negative, neutral or positive); `cleaned_dataset.csv`; `cleaning_report.json`, `split_report.json` | M1 |
 | `results/` | `table_A_overall.csv` (scores), `table_B_compute.csv` (cost), `table_C_groups.csv` (by language and sarcasm), `table_D_outputs.csv` (Qwen's raw answers), `table_E_significance.csv` (McNemar's test), `example_candidates.csv` (example comments for Table 6.4) | M4 |
 | `figures/` | `confusion_all.png` (M4), `loss_qwen.png` (M3) | All |
-| `app/` | `app.py`: Gradio demo that labels a typed comment, with a switch to compare all five models | M3 |
-| main folder | `data.py`, `m1_pipeline.py` (M1); `train_xlmr.py`, `predict_xlmr.py` (M2); `train_qwen.py`, `predict_qwen.py` (M3) | All |
+| `app/` | `app.py`: Gradio demo that labels a typed comment, with a switch to compare all five models; `run_demo.ipynb`: runs the demo in Colab | M3 |
+| main folder | `data.py` (M1); `train_xlmr.py`, `predict_xlmr.py` (M2); `train_qwen.py`, `predict_qwen.py` (M3) | All |
 
 ## Where the files are
 
@@ -97,9 +97,9 @@ Everything runs in **Google Colab** with a free **T4 GPU** (Runtime → Change r
 | 2 | `notebooks/02_train_xlmr.ipynb` | Yes | GitHub (`data/`) | Drive (`MyDrive/XLM_R`), then copied to `models/xlmr/` |
 | 3 | `notebooks/03_train_qwen.ipynb` | Yes | GitHub (`data/`) | Drive (`MyDrive/QWEN`), then copied to `models/Qwen/` |
 | 4 | `notebooks/04_evaluate.ipynb` | Yes | GitHub (code, `data/`) and Drive (models, test set) | Drive (`For_M4/results/`); the tables were then copied to `results/` on GitHub |
-| 5 | `app/app.py` (demo) | Yes | Drive (models) | – |
+| 5 | `app/run_demo.ipynb` (demo) | Yes | GitHub (`predict_qwen.py`) and Drive (models) | – |
 
-Each notebook mounts Google Drive and clones this repository in its first cells, so check the folder paths at the top of each notebook before running it. To install the same library versions, run `!pip install -r requirements.txt`.
+Before steps 4 and 5, open the shared Google Drive folder above and add it to My Drive as a shortcut. Notebooks 02 to 04 and the demo mount Google Drive, so check the folder paths at the top before running them. To install the same library versions, run `!pip install -r requirements.txt`.
 
 ## Team
 
