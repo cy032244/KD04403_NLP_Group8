@@ -109,7 +109,31 @@ Everything runs in **Google Colab** with a free **T4 GPU** (Runtime → Change r
 4. For step 4, change `RESULTS_DIR` in the settings cell to a folder in your own Google Drive, because the results are saved there.
 5. Choose **Runtime → Run all** and allow access to Google Drive when asked. Each notebook installs the libraries it needs.
 
-To install the same library versions, run `!pip install -r requirements.txt`.
+<details>
+<summary><b>Optional: run the .py files without the notebooks</b> (click to open)</summary>
+
+You need Python, and a GPU for everything except data.py. Run these commands first:
+
+```
+git clone https://github.com/cy032244/KD04403_NLP_Group8
+cd KD04403_NLP_Group8
+pip install -r requirements.txt
+```
+
+`requirements.txt` lists the libraries used in this project.
+
+| File | What it does | Command |
+|---|---|---|
+| `data.py` | Cleans and splits the dataset. First download the CSV from Zenodo and put it in a folder named `01_Original_Dataset` | `python data.py` |
+| `train_xlmr.py` | Trains C1, C2 and C2B, and saves them in `XLM_R` | `python train_xlmr.py` |
+| `train_qwen.py` | Runs C3, trains C4, and saves the results in `QWEN` | `python train_qwen.py` |
+| `predict_xlmr.py` | Labels one comment with C2 | `python predict_xlmr.py --output_dir XLM_R --text "banjir lagi"` |
+| `predict_qwen.py` | Labels one comment with C4 | `python predict_qwen.py --output_dir QWEN --text "banjir lagi"` |
+| `app/app.py` | Opens the demo | `PYTHONPATH=. python app/app.py --share` |
+
+The two `predict` files and the demo need the trained models first. The evaluation is only in `04_evaluate.ipynb`.
+
+</details>
 
 ## Team
 
